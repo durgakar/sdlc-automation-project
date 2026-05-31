@@ -1,0 +1,22 @@
+# Copy to .github/workflows/ci.yml after your GitHub token has the "workflow" scope.
+name: CI
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: "21"
+          distribution: "temurin"
+          cache: maven
+      - name: Run tests (template)
+        run: mvn -B test -f java-template/pom.xml
+      - name: Package (template)
+        run: mvn -B package -DskipTests -f java-template/pom.xml

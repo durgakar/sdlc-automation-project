@@ -1,0 +1,12 @@
+output/
+*.class
+target/
+.idea/
+.vscode/
+*.iml
+.env
+*.log
+__pycache__/
+*.pyc
+.venv/
+venv/
